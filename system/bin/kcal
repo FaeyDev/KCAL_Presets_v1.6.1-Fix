@@ -1,0 +1,312 @@
+#!/system/bin/sh
+# Do not remove credit if you're using a part of this mod to your module.
+# https://forum.xda-developers.com/oneplus-2/general/kernel-adiutor-kcal-color-profiles-t3382086
+# KCal Switcher
+# by @WeAreRavens
+
+aiomods=/data/adb/modules/kcal_rvns
+current=$aiomods/AIO/state/s_kcal
+now=`cat $current`
+config=$aiomods/config
+bin=$aiomods/system/bin
+srgb_dir=$config/88srgb.sh
+state=$aiomods/AIO/state/s_srgb
+
+R='\e[01;91m' > /dev/null 2>&1;
+G='\e[01;92m' > /dev/null 2>&1;
+Y='\e[01;93m' > /dev/null 2>&1;
+B='\e[01;94m' > /dev/null 2>&1;
+P='\e[01;95m' > /dev/null 2>&1;
+C='\e[01;96m' > /dev/null 2>&1;
+N='\e[0m' > /dev/null 2>&1;
+
+
+clear;
+echo $C"            Your KCAL Profile is :"
+id=`id`; id=`echo ${id#*=}`; id=`echo ${id%%\(*}`; id=`echo ${id%% *}`
+if [ "$id" != "0" ] && [ "$id" != "root" ]; then
+	sleep 0
+	echo $R" You are NOT running this script as root..."
+	echo " Please Run as Root and try again..."$N
+	echo ""
+	echo ""
+	exit
+fi
+echo $C"           ~$N$now$C~"$N
+echo $C"              Your sRGB State is :"
+echo $C"             ~$N  `cat $state`  $C~"$N
+echo ""
+echo""
+echo $Y"           @ W E A R E R A V E N S"$N
+echo $C"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+echo ".........--- SCREEN KCAL PRESETS ---.........."
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"$N
+sleep 0.2
+echo ""
+echo $Y"          1. AIO Amoled (Burnin Fix Recommended)"
+sleep 0.2
+echo ""
+echo "          2. AIO Bright"
+sleep 0.2
+echo ""
+echo "          3. AIO Bright 2"
+sleep 0.2
+echo ""
+echo "          4. AIO Deep "
+sleep 0.2
+echo ""
+echo "          5. Deep Black Colorful (Burnin Fix Recommended)"
+sleep 0.2
+echo ""
+echo "          6. Extreme Cool"
+sleep 0.2
+echo ""
+echo "          7. Fake Amoled (Burnin Fix Recommended)"
+sleep 0.2
+echo ""
+echo "          8. Harley Tech"
+sleep 0.2
+echo ""
+echo "          9. Obsanity"
+sleep 0.2
+echo ""
+echo "         10. Perfection"
+sleep 0.2
+echo ""
+echo "         11. Vomer Bright Balance"
+sleep 0.2
+echo ""
+echo "         12. Warm Amoled (Burnin Fix Recommended)"$N
+sleep 0.2
+echo ""
+echo $G"         13. sRGB Options"$N
+sleep 0.2
+echo ""
+echo $R"         14. Disable KCAL"$N
+sleep 0.2
+echo ""
+echo $B"          0. Exit"$N
+sleep 0.2
+echo ""
+echo $C"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"$N
+echo $C"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"$N
+echo " "
+sleep 0.2
+echo $P
+echo -n " Enter the number of your choice : "                $N
+read character
+case $character in 
+
+1) #AIO Amoled
+cp -af $aiomods/AIO/00aionature.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G     AIO Amoled    $N" > $current
+sh $aiomods/AIO/00aionature.sh
+echo $G"AIO Amoled Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+2) #AIO Bright
+cp -af $aiomods/AIO/00aiobright.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G     AIO Bright    $N" > $current
+sh $aiomods/AIO/00aiobright.sh
+echo $G"AIO Bright Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+3) #AIO Bright 2
+cp -af $aiomods/AIO/00aiobright2.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G    AIO Bright 2   $N" > $current
+sh $aiomods/AIO/00aiobright2.sh
+echo $G"AIO Bright 2 Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+4) #AIO Deep
+cp -af $aiomods/AIO/00aiodeep.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G      AIO Deep      $N" > $current
+sh $aiomods/AIO/00aiodeep.sh
+echo $G"AIO Deep Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+5) #Deep Black
+cp -af $aiomods/AIO/00aiodblack.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G Deep Black Colorful $N" > $current
+sh $aiomods/AIO/00aiodblack.sh
+echo $G"Deep Black Colorful Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+6) #Extreme Cool
+cp -af $aiomods/AIO/00aioextreme.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G    Extreme Cool    $N" > $current
+sh $aiomods/AIO/00aioextreme.sh
+echo $G"Extreme Cool Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+7) #Fake Amoled
+cp -af $aiomods/AIO/00fakeamoled.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G     Fake Amoled    $N" > $current
+sh $aiomods/AIO/00fakeamoled.sh
+echo $G"Fake Amoled Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+8) #Harley Tech
+cp -af $aiomods/AIO/00aiohtech.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G    Harley Tech    $N" > $current
+sh $aiomods/AIO/00aiohtech.sh
+echo $G"Harley Tech Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+9) #Obsanity
+cp -af $aiomods/AIO/00aioobsanity.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G      Obsanity     $N" > $current
+sh $aiomods/AIO/00aioobsanity.sh
+echo $G"Obsanity Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+10) #Perfect
+cp -af $aiomods/AIO/00aioperfect.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G     Perfection     $N" > $current
+sh $aiomods/AIO/00aioperfect.sh
+echo $G"Perfection Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+11) #Vomer Bright Balance
+cp -af $aiomods/AIO/00aiovomerb.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G Vomer Bright Balance $N" > $current
+sh $aiomods/AIO/00aiovomerb.sh
+echo $G"Vomer Bright Balance Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+12) #Warm Amoled
+cp -af $aiomods/AIO/00warmamoled.sh $config/00aiokcal.sh
+chmod 755 $config/*
+echo ""
+sleep 1
+echo ""
+echo "$G     Warm Amoled     $N" > $current
+sh $aiomods/AIO/00warmamoled.sh
+echo $G"Warm Amoled Preset Selected."$N
+sleep 2
+sh $bin/kcal;;
+
+13) #sRGB
+echo ""
+echo -n $C"Enable or Disable sRGB?
+[$Y Enable = 1 $N$C|$N$B Disable = 2 $N$C|$N$R Remove = 3 $N$C]: "$N
+read -r option
+   if [ $option -eq 1 ]; then
+   cp -af $aiomods/AIO/srgb_on $config/srgb.sh
+   chmod 755 $config/*
+   sleep 1
+   sh $config/srgb.sh
+   echo $R"sRGB ENABLED$N" > $state
+   echo ""
+   echo $G "sRGB ENABLE."$N
+   sleep 2
+   sh $bin/kcal;
+elif [ $option -eq 2 ]; then
+   cp -af $aiomods/AIO/srgb_off $config/srgb.sh
+   chmod 755 $config/*
+   sh $config/srgb.sh
+   sleep 1
+   echo "$R sRGB DISABLED $N" > $state
+   echo ""
+   echo $G "sRGB DISABLE."$N
+   sleep 2
+   sh $bin/kcal;
+elif [ $option -eq 3 ]; then
+   if [ -e $config/srgb.sh ]; then
+       rm -f $config/srgb.sh
+   fi
+   echo "$R sRGB REMOVED $N" > $state
+   echo ""
+   echo $G "sRGB REMOVE."$N
+   sleep 2
+   sh $bin/kcal;
+else
+      clear;
+	  echo "$R Enter corrent input and try again.$N";
+      sleep 2
+      sh $bin/kcal;
+fi
+exit;;
+
+14) #Disable
+if [ -e $config ]; then
+       rm -f $config/00aiokcal.sh
+fi
+echo ""
+sleep 0.2
+echo ""
+echo $R"KCAL Preset Disabled."$N
+echo $Y"Please Restart Device."$N
+echo "$R KCAL Preset Disabled $N" > $current
+sleep 2
+sh $bin/kcal;;
+
+0) #Exit
+echo $C"Exiting Menu";
+echo "Good Bye.."$N;
+echo ""
+sleep 0.2
+exit ;;
+
+*) clear;
+echo $R"Invalid Option"$N;
+echo $R"Enter corrent input and try again.$N";
+sleep 3
+sh $bin/kcal
+
+esac
